@@ -1,0 +1,26 @@
+  temporada 2021 acumulada (0.0 min)
+  temporada 2022 acumulada (0.0 min)
+  temporada 2023 acumulada (0.1 min)
+  20211216 L 1.114 Cm 0.484 mucha | A +0.252  C -2.207  E +0.252
+  20220112 L 0.933 Cm 0.503 mucha | A +0.414  C -0.596  E +0.414
+  20220128 L 1.024 Cm 0.592 mucha | A +0.468  C -0.312  E +0.468
+  20220218 L 0.905 Cm 0.470 mucha | A +0.432  C -0.664  E +0.432
+  20220417 L 0.648 Cm 0.493 mucha | A +0.600  C +0.498  E +0.600
+  20220516 L 0.246 Cm 0.697 poca  | A +0.416  C +0.529  E +0.529
+  20221201 L 0.237 Cm 0.795 poca  | A -2.993  C +0.164  E +0.164
+  20230213 L 0.879 Cm 0.768 mucha | A +0.525  C +0.388  E +0.525
+  20230316 L 0.499 Cm 0.790 poca  | A +0.553  C +0.675  E +0.675
+  20230328 L 0.364 Cm 0.773 poca  | A +0.313  C +0.563  E +0.563
+comprobacion_2022_2023: R2 total  A 0.4840  C -0.1516  E 0.5482 | RMSE  A 0.5007  C 0.7480  E 0.4685
+
+  20240125 L 0.163 Cm 0.691 poca  | A -0.760  C +0.446  E +0.446
+  20240213 L 0.602 Cm 0.676 poca  | A -0.276  C +0.015  E +0.015
+  20240307 L 1.325 Cm 0.730 mucha | A +0.712  C +0.228  E +0.712
+  20240314 L 1.553 Cm 0.742 mucha | A +0.570  C +0.264  E +0.570
+  20240405 L 1.516 Cm 0.744 mucha | A +0.659  C +0.209  E +0.659
+  20240508 L 0.641 Cm 0.845 poca  | A +0.425  C +0.433  E +0.433
+  20240605 L 0.164 Cm 0.897 poca  | A +0.073  C +0.172  E +0.172
+techo_2024: R2 total  A 0.6787  C 0.5611  E 0.7212 | RMSE  A 0.4602  C 0.5379  E 0.4287
+
+Comprobación 2022-2023: E mejor que A en 4/4 fechas de poca nieve; R2 total E - A +0.0642 -> MERECE SEGUIR según el criterio
+Resultados: analysis/exploratorio_combinacion_nivel.json (0.3 min)

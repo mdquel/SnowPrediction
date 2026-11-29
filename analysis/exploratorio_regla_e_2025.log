@@ -1,0 +1,23 @@
+  s7 20250317 L_B 1.103 L_obs 1.260 Cm 0.766 suma       (obs: suma      ) A +0.402 E +0.402
+  s7 20250327 L_B 1.059 L_obs 1.160 Cm 0.709 suma       (obs: suma      ) A +0.426 E +0.426
+  s7 20250401 L_B 1.236 L_obs 1.442 Cm 0.810 suma       (obs: suma      ) A +0.375 E +0.375
+  s7 20250424 L_B 1.001 L_obs 0.989 Cm 0.778 suma       (obs: suma      ) A +0.381 E +0.381
+  s7 20250521 L_B 0.556 L_obs 0.342 Cm 0.955 multiplica (obs: multiplica) A -0.749 E +0.093
+s7: R2 A 0.4163 E 0.4572 | RMSE A 0.5563 E 0.5364 | sesgo A -0.0987 E -0.1076
+
+  s42 20250317 L_B 0.994 L_obs 1.260 Cm 0.766 suma       (obs: suma      ) A +0.302 E +0.302
+  s42 20250327 L_B 1.036 L_obs 1.160 Cm 0.709 suma       (obs: suma      ) A +0.411 E +0.411
+  s42 20250401 L_B 1.222 L_obs 1.442 Cm 0.810 suma       (obs: suma      ) A +0.366 E +0.366
+  s42 20250424 L_B 0.975 L_obs 0.989 Cm 0.778 suma       (obs: suma      ) A +0.377 E +0.377
+  s42 20250521 L_B 0.541 L_obs 0.342 Cm 0.955 multiplica (obs: multiplica) A -0.715 E +0.128
+s42: R2 A 0.3876 E 0.4286 | RMSE A 0.5698 E 0.5504 | sesgo A -0.1431 E -0.1525
+
+  s123 20250317 L_B 1.054 L_obs 1.260 Cm 0.766 suma       (obs: suma      ) A +0.364 E +0.364
+  s123 20250327 L_B 1.039 L_obs 1.160 Cm 0.709 suma       (obs: suma      ) A +0.413 E +0.413
+  s123 20250401 L_B 1.202 L_obs 1.442 Cm 0.810 suma       (obs: suma      ) A +0.352 E +0.352
+  s123 20250424 L_B 0.990 L_obs 0.989 Cm 0.778 suma       (obs: suma      ) A +0.379 E +0.379
+  s123 20250521 L_B 0.582 L_obs 0.342 Cm 0.955 multiplica (obs: multiplica) A -0.808 E +0.024
+s123: R2 A 0.3965 E 0.4370 | RMSE A 0.5656 E 0.5463 | sesgo A -0.1231 E -0.1311
+
+Media de semillas: {'A': {'R2': 0.400156, 'RMSE': 0.563911, 'sesgo': -0.12162}, 'E': {'R2': 0.440961, 'RMSE': 0.544388, 'sesgo': -0.13039}}
+Resultados: analysis/exploratorio_regla_e_2025.json

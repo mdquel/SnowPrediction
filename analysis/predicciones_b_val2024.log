@@ -1,0 +1,25 @@
+
+Split 'temporal' | Fuente: 'lidar'
+  Train :  4241 tiles  ([2021, 2022, 2023])
+  Val   :   465 tiles  ([2024])
+  Test  :   220 tiles  ([2025])
+Control 1 superado: 1395 ficheros de validación con el md5 del manifiesto
+Modelo     : resunetpp
+Canales    : 26 entrada -> 1 salida
+Parametros : 24,449,604
+Dropout    : 0.077 (en decoder)
+s7: pérdida de validación 0.408322 (historial 0.408349)
+Modelo     : resunetpp
+Canales    : 26 entrada -> 1 salida
+Parametros : 24,449,604
+Dropout    : 0.077 (en decoder)
+s42: pérdida de validación 0.423724 (historial 0.423777)
+Modelo     : resunetpp
+Canales    : 26 entrada -> 1 salida
+Parametros : 24,449,604
+Dropout    : 0.077 (en decoder)
+s123: pérdida de validación 0.408009 (historial 0.408031)
+Control 2 superado: la pérdida de validación reproduce el historial en las tres semillas
+Guardado: results/regen2024/sat_v2/resunetpp_sat2_B_s7/resunetpp_sat2_B_s7_val2024_predictions.npz
+Guardado: results/regen2024/sat_v2/resunetpp_sat2_B_s42/resunetpp_sat2_B_s42_val2024_predictions.npz
+Guardado: results/regen2024/sat_v2/resunetpp_sat2_B_s123/resunetpp_sat2_B_s123_val2024_predictions.npz

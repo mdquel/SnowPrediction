@@ -1,0 +1,15 @@
+Control 1 superado: 4241 máscaras de 2021-2023 con el md5 del manifiesto
+  climatología lista (0.1 min)
+  20240125 L_obs 0.163 Cm 0.691 | L_B7 0.570 L_B42 0.557 L_B123 0.590 | obs A -0.760 E +0.446 | s7 A -3.624 E -2.663 s42 A -3.485 E -2.444 s123 A -3.847 E -3.019
+  20240213 L_obs 0.602 Cm 0.676 | L_B7 0.241 L_B42 0.265 L_B123 0.269 | obs A -0.276 E +0.015 | s7 A -0.796 E -0.693 s42 A -0.743 E -0.524 s123 A -0.736 E -0.502
+  20240307 L_obs 1.325 Cm 0.730 | L_B7 0.826 L_B42 0.833 L_B123 0.923 | obs A +0.712 E +0.712 | s7 A +0.197 E +0.197 s42 A +0.211 E +0.211 s123 A +0.376 E +0.376
+  20240314 L_obs 1.553 Cm 0.742 | L_B7 1.051 L_B42 0.979 L_B123 1.016 | obs A +0.570 E +0.570 | s7 A +0.218 E +0.218 s42 A +0.114 E +0.114 s123 A +0.169 E +0.169
+  20240405 L_obs 1.516 Cm 0.744 | L_B7 1.143 L_B42 1.136 L_B123 1.133 | obs A +0.659 E +0.659 | s7 A +0.474 E +0.474 s42 A +0.467 E +0.467 s123 A +0.464 E +0.464
+  20240508 L_obs 0.641 Cm 0.845 | L_B7 0.792 L_B42 0.772 L_B123 0.816 | obs A +0.425 E +0.433 | s7 A +0.389 E +0.403 s42 A +0.398 E +0.416 s123 A +0.375 E +0.383
+  20240605 L_obs 0.164 Cm 0.897 | L_B7 0.260 L_B42 0.316 L_B123 0.325 | obs A +0.073 E +0.172 | s7 A -0.085 E +0.380 s42 A -0.194 E +0.430 s123 A -0.212 E +0.433
+Control 3 superado: con el nivel observado se reproduce el techo 2024 de la prueba 2
+s7: R2 A 0.4319 E 0.4670 | RMSE A 0.6120 E 0.5927
+s42: R2 A 0.4122 E 0.4568 | RMSE A 0.6225 E 0.5984
+s123: R2 A 0.4314 E 0.4711 | RMSE A 0.6122 E 0.5905
+Media de semillas: {'A': {'R2': 0.42518, 'RMSE': 0.615544, 'sesgo': -0.169498}, 'E': {'R2': 0.464977, 'RMSE': 0.593864, 'sesgo': -0.198595}}
+Resultados: analysis/exploratorio_regla_e_2024.json (0.1 min)
