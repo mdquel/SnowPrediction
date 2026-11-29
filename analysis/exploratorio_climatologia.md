@@ -294,3 +294,84 @@ E mejora en las tres, siempre en torno a +0,04.
 
 **Cautela.** Una sola fecha de poca nieve; 2025 ya se había mirado. Es
 coherente con la prueba 2, pero no es una prueba independiente.
+
+## Prueba 4: regla E en validación 2024 con el nivel de la red B
+
+Registrado el 29-11-2026, **antes de calcular**. Es la comprobación que tocaba
+hacer en 2024 (las pruebas exploratorias van en validación). Sigue siendo
+exploratoria: B eligió su mejor época mirando 2024, así que su nivel en 2024
+será algo mejor de lo normal.
+
+**Predicciones de B en 2024.** No estaban guardadas. Se obtienen pasando los
+pesos de la mejor época (`results/regen2024/weights/resunetpp_sat2_B_s{7,42,123}.pth`)
+por las teselas de validación 2024, con la misma configuración que el
+entrenamiento (26 canales, sat_v2, normalización v3). Solo inferencia, en CPU.
+
+**Cálculo.** Igual que la prueba 2 en 2024 (climatología media de los vuelos de
+2021–2023, mosaicos por fecha, píxeles con nieve), pero con el nivel
+L_B(d) = media de max(0, predicción de B) sobre el mosaico de la fecha, en vez
+del nivel observado. Se comparan A (sumar) y E (w = mín(1, L_B/C̄)), sin cambiar
+la regla. Por semilla y en media: R², RMSE, sesgo, R² por fecha y si la elección
+sumar/multiplicar con L_B coincide con la del nivel observado.
+
+**Controles** (si falla alguno, se para sin interpretar nada):
+1. Las entradas y máscaras coinciden en md5 con el manifiesto de regen2024.
+2. La pérdida de validación recalculada con las predicciones reproduce
+   `best_val_loss` del historial de cada semilla (tolerancia 1e-3).
+3. Con el nivel observado, A, C y E reproducen el techo 2024 de la prueba 2
+   (0,679 / 0,561 / 0,721).
+
+### Resultados de la prueba 4 (calculado el 29-11-2026)
+
+Scripts `scripts/predicciones_b_val2024.py` (inferencia de B en CPU) y
+`scripts/exploratorio_regla_e_2024.py`; resultados en
+`analysis/exploratorio_regla_e_2024.json` y los `.log`. Predicciones de B en
+2024 en `results/regen2024/sat_v2/resunetpp_sat2_B_s*/..._val2024_predictions.npz`.
+
+**Controles superados.**
+1. Las 1395 entradas y máscaras de validación y las 4241 máscaras de 2021–2023
+   coinciden en md5 con el manifiesto.
+2. La pérdida de validación recalculada reproduce el historial: 0,40832 frente
+   a 0,40835 (s7), 0,42372 frente a 0,42378 (s42), 0,40801 frente a 0,40803 (s123).
+3. Con el nivel observado sale exactamente el techo de la prueba 2 (0,679 / 0,561 / 0,721).
+
+**Total 2024, píxeles con nieve:**
+
+| Nivel | Regla | R² | RMSE (m) | Sesgo (m) |
+|---|---|---|---|---|
+| Observado (techo) | A, sumar | 0,679 | 0,460 | +0,020 |
+| Observado (techo) | E | 0,721 | 0,429 | −0,024 |
+| Red B (media 3 semillas) | A, sumar | 0,425 | 0,616 | −0,169 |
+| Red B (media 3 semillas) | **E** | **0,465** | **0,594** | −0,199 |
+
+Por semilla, R² A → E: s7 0,432 → 0,467; s42 0,412 → 0,457; s123 0,431 → 0,471.
+
+**Por fecha** (R² con el nivel de B, media de semillas; L en m):
+
+| Fecha | L obs. | L_B (media) | C̄ | Regla (obs. / B) | A | E |
+|---|---|---|---|---|---|---|
+| 25-01-2024 | 0,163 | 0,572 | 0,691 | multiplica / multiplica | −3,652 | −2,709 |
+| 13-02-2024 | 0,602 | 0,258 | 0,676 | multiplica / multiplica | −0,759 | −0,573 |
+| 07-03-2024 | 1,325 | 0,861 | 0,730 | suma / suma | +0,261 | +0,261 |
+| 14-03-2024 | 1,553 | 1,015 | 0,742 | suma / suma | +0,167 | +0,167 |
+| 05-04-2024 | 1,516 | 1,138 | 0,744 | suma / suma | +0,468 | +0,468 |
+| 08-05-2024 | 0,641 | 0,794 | 0,845 | multiplica / multiplica | +0,387 | +0,401 |
+| 05-06-2024 | 0,164 | 0,300 | 0,897 | multiplica / multiplica | −0,163 | +0,414 |
+
+**Lectura.**
+- Con el nivel de la red, E mejora a sumar en las tres semillas (+0,040 de
+  media), lo mismo que en 2025 (+0,041).
+- La elección sumar/multiplicar con el nivel de B coincide con la del nivel
+  observado en las 7 fechas y las 3 semillas. E mejora o empata en todas.
+- El límite es el nivel. B falla mucho en enero y febrero: 0,57 m cuando hay
+  0,16 m, y 0,26 m cuando hay 0,60 m. Ahí el R² es negativo con cualquier regla.
+  También se queda corta en los días de mucha nieve, de ahí el sesgo de −0,17
+  a −0,20 m.
+- Distancia al techo: con el nivel observado E da 0,721; con el de B, 0,465.
+  Casi todo lo que falta es el nivel, no el patrón.
+
+**Cautelas.** Exploratoria: B eligió su mejor época con 2024, así que su nivel
+aquí es, si acaso, algo optimista. Junto con la prueba 2 (2022–2023,
+independiente) y la 3 (2025, descriptiva), las tres apuntan en la misma
+dirección. La decisión sigue siendo 2026, con la regla registrada antes y
+hablada con Hernán.
