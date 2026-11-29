@@ -1,0 +1,222 @@
+{
+  "descripcion": "Prueba 3 (descriptiva): regla E en 2025 con el nivel de la red B. Fuera del protocolo 2026.",
+  "semillas": {
+    "7": {
+      "total": {
+        "A": {
+          "R2": 0.416323,
+          "RMSE": 0.556287,
+          "sesgo": -0.098742,
+          "n_pixeles": 11933976
+        },
+        "E": {
+          "R2": 0.457242,
+          "RMSE": 0.536434,
+          "sesgo": -0.107623,
+          "n_pixeles": 11933976
+        }
+      },
+      "por_fecha": {
+        "20250317": {
+          "L_B_m": 1.102501,
+          "L_obs_m": 1.259811,
+          "Cm_m": 0.766308,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.402467,
+          "R2_E": 0.402467
+        },
+        "20250327": {
+          "L_B_m": 1.059271,
+          "L_obs_m": 1.159753,
+          "Cm_m": 0.708957,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.425719,
+          "R2_E": 0.425719
+        },
+        "20250401": {
+          "L_B_m": 1.236156,
+          "L_obs_m": 1.442239,
+          "Cm_m": 0.809658,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.374685,
+          "R2_E": 0.374685
+        },
+        "20250424": {
+          "L_B_m": 1.001045,
+          "L_obs_m": 0.988741,
+          "Cm_m": 0.778188,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.380896,
+          "R2_E": 0.380896
+        },
+        "20250521": {
+          "L_B_m": 0.556143,
+          "L_obs_m": 0.342092,
+          "Cm_m": 0.954602,
+          "regla_con_L_B": "multiplica",
+          "regla_con_L_obs": "multiplica",
+          "coincide": true,
+          "R2_A": -0.748693,
+          "R2_E": 0.092698
+        }
+      }
+    },
+    "42": {
+      "total": {
+        "A": {
+          "R2": 0.387599,
+          "RMSE": 0.569811,
+          "sesgo": -0.143057,
+          "n_pixeles": 11933976
+        },
+        "E": {
+          "R2": 0.428618,
+          "RMSE": 0.550397,
+          "sesgo": -0.152467,
+          "n_pixeles": 11933976
+        }
+      },
+      "por_fecha": {
+        "20250317": {
+          "L_B_m": 0.993931,
+          "L_obs_m": 1.259811,
+          "Cm_m": 0.766308,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.302118,
+          "R2_E": 0.302118
+        },
+        "20250327": {
+          "L_B_m": 1.036113,
+          "L_obs_m": 1.159753,
+          "Cm_m": 0.708957,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.411323,
+          "R2_E": 0.411323
+        },
+        "20250401": {
+          "L_B_m": 1.221741,
+          "L_obs_m": 1.442239,
+          "Cm_m": 0.809658,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.36573,
+          "R2_E": 0.36573
+        },
+        "20250424": {
+          "L_B_m": 0.974629,
+          "L_obs_m": 0.988741,
+          "Cm_m": 0.778188,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.376699,
+          "R2_E": 0.376699
+        },
+        "20250521": {
+          "L_B_m": 0.540974,
+          "L_obs_m": 0.342092,
+          "Cm_m": 0.954602,
+          "regla_con_L_B": "multiplica",
+          "regla_con_L_obs": "multiplica",
+          "coincide": true,
+          "R2_A": -0.715308,
+          "R2_E": 0.128132
+        }
+      }
+    },
+    "123": {
+      "total": {
+        "A": {
+          "R2": 0.396545,
+          "RMSE": 0.565634,
+          "sesgo": -0.123061,
+          "n_pixeles": 11933976
+        },
+        "E": {
+          "R2": 0.437024,
+          "RMSE": 0.546334,
+          "sesgo": -0.131079,
+          "n_pixeles": 11933976
+        }
+      },
+      "por_fecha": {
+        "20250317": {
+          "L_B_m": 1.054002,
+          "L_obs_m": 1.259811,
+          "Cm_m": 0.766308,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.363924,
+          "R2_E": 0.363924
+        },
+        "20250327": {
+          "L_B_m": 1.039144,
+          "L_obs_m": 1.159753,
+          "Cm_m": 0.708957,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.413349,
+          "R2_E": 0.413349
+        },
+        "20250401": {
+          "L_B_m": 1.201807,
+          "L_obs_m": 1.442239,
+          "Cm_m": 0.809658,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.352448,
+          "R2_E": 0.352448
+        },
+        "20250424": {
+          "L_B_m": 0.989704,
+          "L_obs_m": 0.988741,
+          "Cm_m": 0.778188,
+          "regla_con_L_B": "suma",
+          "regla_con_L_obs": "suma",
+          "coincide": true,
+          "R2_A": 0.379395,
+          "R2_E": 0.379395
+        },
+        "20250521": {
+          "L_B_m": 0.581929,
+          "L_obs_m": 0.342092,
+          "Cm_m": 0.954602,
+          "regla_con_L_B": "multiplica",
+          "regla_con_L_obs": "multiplica",
+          "coincide": true,
+          "R2_A": -0.807933,
+          "R2_E": 0.0244
+        }
+      }
+    }
+  },
+  "control_A_reproduce_hibrido": "superado",
+  "media_semillas": {
+    "A": {
+      "R2": 0.400156,
+      "RMSE": 0.563911,
+      "sesgo": -0.12162
+    },
+    "E": {
+      "R2": 0.440961,
+      "RMSE": 0.544388,
+      "sesgo": -0.13039
+    }
+  }
+}

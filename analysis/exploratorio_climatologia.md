@@ -153,3 +153,144 @@ se midió, y son solo 7 fechas de un año. Para comprobarla habría que:
 fija, sino que dependería de cuánta nieve hay. Encaja con lo que intentaba
 aprender la red de dos cabezas con w (el contraste según el nivel), pero con
 una regla física sencilla y sin entrenar nada.
+
+## Prueba 2: combinación según el nivel de nieve
+
+Registrado el 26-11-2026, **antes de calcular**. Sale de la observación
+posterior de la prueba 1 (sumar con mucha nieve, multiplicar con poca).
+
+**Regla E, sin parámetros.** Sumar y multiplicar son la misma fórmula con un
+contraste w distinto: HS = max(0, L(d) + w · (C − C̄(d))), con w = 1 al sumar y
+w = L(d)/C̄(d) al multiplicar. La regla E usa
+
+    w = mín(1, L(d) / C̄(d))
+
+es decir, multiplica si hay menos nieve que la media de la climatología y suma
+si hay más. No hay ningún umbral que ajustar y no da saltos (en L = C̄ las dos
+coinciden). Climatología: media de los vuelos; nivel observado de cada fecha.
+
+**Dónde se mide** (script `scripts/exploratorio_combinacion_nivel.py`, una sola
+ejecución):
+
+- **Comprobación (la que cuenta):** temporadas 2022 y 2023, que no se han mirado
+  para esta idea, con climatología causal como la clim_v1 (2022 con los vuelos
+  de 2021; 2023 con los de 2021–2022). La regla no se entrena, así que usar
+  estas fechas es legítimo.
+- **Techo (no cuenta):** validación 2024, de donde salió la idea. Solo dice
+  cuánto podría dar como máximo.
+
+**Controles:** en 2024, A y C reproducen el R² de la prueba 1; en cada fecha, E
+coincide con A si L ≥ C̄ y con C si L < C̄.
+
+**Criterio:** la idea merece seguir si en 2022–2023 E mejora el R² de A en al
+menos 2 de cada 3 fechas con L < C̄ y el R² total de 2022–2023 no baja.
+
+**Limitación conocida:** E solo cambia algo en las fechas con menos nieve que
+la media, y en 2022–2023 son pocas. El resultado será orientativo; la decisión
+sería 2026, registrada antes de abrirlo y hablada con Hernán.
+
+### Resultados de la prueba 2 (calculado el 27-11-2026)
+
+Script `scripts/exploratorio_combinacion_nivel.py`; resultados en
+`analysis/exploratorio_combinacion_nivel.json` y `.log`. Los tres controles se
+superan (nada posterior al 30-09-2024; en 2024, A y C reproducen la prueba 1;
+en cada fecha E coincide con A o con C según toque).
+
+**Comprobación 2022–2023 (la que cuenta)**, píxeles con nieve:
+
+| Regla | R² | RMSE (m) | Sesgo (m) |
+|---|---|---|---|
+| A, sumar | 0,484 | 0,501 | +0,029 |
+| C, multiplicar | −0,152 | 0,748 | +0,009 |
+| **E, según el nivel** | **0,548** | **0,468** | **−0,005** |
+
+R² por fecha (L y C̄ en m):
+
+| Fecha | L | C̄ | ¿Poca nieve? | A | C | E |
+|---|---|---|---|---|---|---|
+| 16-12-2021 | 1,114 | 0,484 | no | +0,252 | −2,207 | +0,252 |
+| 12-01-2022 | 0,933 | 0,503 | no | +0,414 | −0,596 | +0,414 |
+| 28-01-2022 | 1,024 | 0,592 | no | +0,468 | −0,312 | +0,468 |
+| 18-02-2022 | 0,905 | 0,470 | no | +0,432 | −0,664 | +0,432 |
+| 17-04-2022 | 0,648 | 0,493 | no | +0,600 | +0,498 | +0,600 |
+| 16-05-2022 | 0,246 | 0,697 | sí | +0,416 | +0,529 | +0,529 |
+| 01-12-2022 | 0,237 | 0,795 | sí | −2,993 | +0,164 | +0,164 |
+| 13-02-2023 | 0,879 | 0,768 | no | +0,525 | +0,388 | +0,525 |
+| 16-03-2023 | 0,499 | 0,790 | sí | +0,553 | +0,675 | +0,675 |
+| 28-03-2023 | 0,364 | 0,773 | sí | +0,313 | +0,563 | +0,563 |
+
+**Criterio: se cumple.** E mejora a A en las 4 fechas con poca nieve (4/4) y el
+R² total sube +0,064. Además, en las 10 fechas la regla acierta: multiplicar
+gana cuando L < C̄ y sumar gana (o empata) cuando L ≥ C̄.
+
+**Techo 2024 (no cuenta):** E 0,721 (RMSE 0,429; sesgo −0,024) frente a A 0,679
+y C 0,561.
+
+**Cautelas.**
+- Se usa el nivel observado de cada fecha; en test el nivel vendrá de la red B,
+  con error. Falta ver si la regla aguanta con ese nivel (prueba 3).
+- Solo hay 4 fechas con poca nieve en la comprobación; es orientativo.
+- Para que cuente en el artículo hay que registrarla en el protocolo antes de
+  abrir 2026, y hablarlo antes con Hernán.
+
+## Prueba 3: regla E en 2025 con el nivel de la red B (descriptiva)
+
+Registrado el 29-11-2026, **antes de calcular**. 2025 ya se ha mirado, así que
+esta prueba solo describe; no decide nada (lo decisivo será 2026).
+
+**Pregunta.** ¿La regla E sigue mejorando a sumar cuando el nivel L(d) no es el
+observado sino el que da la red B (con error)?
+
+**Datos.** Predicciones de B en 2025, semillas 7, 42 y 123
+(`results/regen2024/sat_v2/resunetpp_sat2_B_s{semilla}`), y climatología clim_v1
+de 2021–2023 (`results/regen2024/clim_v1/climatologia_sola`). Nada de 2026.
+
+**Cálculo por fecha.** L_B(d) = media de max(0, predicción B) en los píxeles
+válidos de la fecha; C̄(d) = media de la climatología en esos mismos píxeles. Se
+aplican A (sumar) y E (w = mín(1, L_B/C̄)), sin cambiar nada de la regla.
+
+**Qué se mira** (por semilla y en media): R² y RMSE totales en píxeles con
+nieve, R² por fecha, y si la elección sumar/multiplicar con L_B coincide con la
+que daría el nivel observado.
+
+**Control.** A con L_B debe reproducir el resultado de la combinación que ya
+tenemos en 2025; si no, se para y se revisa antes de interpretar nada.
+
+### Resultados de la prueba 3 (calculado el 29-11-2026)
+
+Script `scripts/exploratorio_regla_e_2025.py`; resultados en
+`analysis/exploratorio_regla_e_2025.json` y `.log`. **Control superado:** A
+reproduce el R² de la combinación ya calculada (0,416 / 0,388 / 0,397).
+
+**Total 2025, píxeles con nieve** (media de las 3 semillas):
+
+| Regla | R² | RMSE (m) | Sesgo (m) |
+|---|---|---|---|
+| A, sumar | 0,400 | 0,564 | −0,122 |
+| **E, según el nivel** | **0,441** | **0,544** | −0,130 |
+
+Por semilla, R² A → E: s7 0,416 → 0,457; s42 0,388 → 0,429; s123 0,397 → 0,437.
+E mejora en las tres, siempre en torno a +0,04.
+
+**Por fecha (s7; las otras semillas igual):**
+
+| Fecha | L_B | L observado | C̄ | Regla con L_B | ¿Igual que con L obs.? | A | E |
+|---|---|---|---|---|---|---|---|
+| 17-03-2025 | 1,103 | 1,260 | 0,766 | suma | sí | +0,402 | +0,402 |
+| 27-03-2025 | 1,059 | 1,160 | 0,709 | suma | sí | +0,426 | +0,426 |
+| 01-04-2025 | 1,236 | 1,442 | 0,810 | suma | sí | +0,375 | +0,375 |
+| 24-04-2025 | 1,001 | 0,989 | 0,778 | suma | sí | +0,381 | +0,381 |
+| 21-05-2025 | 0,556 | 0,342 | 0,955 | multiplica | sí | −0,749 | +0,093 |
+
+**Lectura.**
+- Con el nivel de la red, la regla elige igual que con el nivel observado en
+  las 5 fechas y las 3 semillas.
+- Toda la mejora viene de una sola fecha, el 21-05-2025 (poca nieve): R² de
+  −0,75 a +0,09 de media. En las otras cuatro E es idéntica a A.
+- En esa fecha B sobreestima el nivel (0,56 frente a 0,34), así que E acierta
+  el lado pero no arregla el nivel; el R² sigue bajo.
+- El sesgo negativo total (−0,12) es de B (subestima los días de mucha nieve)
+  y E no lo toca.
+
+**Cautela.** Una sola fecha de poca nieve; 2025 ya se había mirado. Es
+coherente con la prueba 2, pero no es una prueba independiente.
