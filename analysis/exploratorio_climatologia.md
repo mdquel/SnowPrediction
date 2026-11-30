@@ -467,3 +467,75 @@ algo menos de la mitad de lo que marca la estación.
 
 **Cautelas.** 13 fechas para calibrar y 7 para evaluar. Falta saber por qué
 cambia la relación de la estación entre años (pregunta enviada a Jesús).
+
+## Prueba 6: combinar el nivel de la estación y el de la red B
+
+Registrado el 30-11-2026, **antes de calcular**. Exploratoria.
+
+**Pregunta.** La red falla a principio de temporada y la estación se queda
+corta y marca cero al final. ¿Juntar los dos niveles mejora a cada uno por
+separado?
+
+**Niveles** (sin parámetros nuevos; L_est es el nivel de la estación con la
+recta de la prueba 5, calibrada con 2021–2023, y L_B el de la red B de cada
+semilla):
+- Principal, media: L = (L_est + L_B) / 2.
+- Secundaria, reserva: L = L_est, salvo que la estación marque menos de 5 cm;
+  entonces L = L_B.
+
+No se calibran pesos: la red B se entrenó con 2021–2023 y allí acierta de más.
+
+**Evaluación.**
+- 2024 (7 fechas): igual que las pruebas 4 y 5. **Cautela:** estas dos
+  combinaciones se han pensado después de ver cómo fallan los niveles en 2024,
+  así que el resultado en 2024 es optimista.
+- 2025 (5 fechas), descriptivo, como la prueba 3 (predicciones de B en test y
+  climatología clim_v1). Estas fechas no se han usado para diseñar nada. Se lee
+  la estación hasta el 30-09-2025; nada de la temporada 2025-26.
+
+Por semilla y en media: error del nivel (MAE, sesgo) y R² con sumar (A) y
+regla E, comparados con el nivel de la estación sola y el de la red sola.
+
+**Criterio:** la combinación principal merece seguir si, con la regla E, su R²
+supera al de la estación sola y al de la red sola **en 2024 y en 2025**.
+
+**Controles.** En 2024, la estación sola y la red sola reproducen las pruebas
+5 y 4; en 2025, la red sola reproduce la prueba 3 (tolerancia 1e-4).
+
+### Resultados de la prueba 6 (calculado el 30-11-2026)
+
+Script `scripts/exploratorio_nivel_combinado.py`; resultados en
+`analysis/exploratorio_nivel_combinado.json` y `.log`. **Controles superados**
+(estación sola y red sola reproducen las pruebas 5, 4 y 3).
+
+**R² con la regla E** (media de 3 semillas; entre paréntesis, error medio
+absoluto del nivel en m):
+
+| Nivel | 2024 (validación) | 2025 (descriptivo) |
+|---|---|---|
+| Estación sola | 0,534 (0,29) | **−0,145 (0,55)** |
+| Red B sola | 0,465 (0,35) | **0,441 (0,15)** |
+| Media de los dos (principal) | 0,536 (0,29) | 0,250 (0,31) |
+| Estación con reserva | 0,549 (0,29) | −0,097 (0,53) |
+
+**Criterio: no se cumple.** La media supera a las dos por separado en 2024,
+pero no en 2025.
+
+**Lectura.**
+- En 2025 la estación con la recta de 2021–2023 se hunde: subestima el nivel
+  en 0,55 m de media (por ejemplo, el 01-04-2025 da 0,63 m cuando hay 1,44) y
+  el R² cae a −0,14. La red B, en cambio, acierta bien el nivel en 2025.
+- La causa es la que ya se veía: la relación entre la estación y la media de
+  la zona volada cambia de año en año (la estación marca unas 2,3 veces la
+  media en 2021–2023, 1,6 en 2024 y 1,2 en 2025). Calibrar con los primeros
+  años y aplicar a los siguientes no funciona mientras no se entienda ese
+  cambio.
+- **Esto rebaja la prueba 5:** su resultado positivo en 2024 no se sostiene en
+  2025. Con un solo año de evaluación no basta.
+- La regla E no está en cuestión: con cualquier nivel elige bien; el problema
+  es el nivel que se le da.
+
+**Qué queda abierto.** Saber por qué cambia la relación de la estación (sensor
+movido o recalibrado, cambio del entorno, o variabilidad real de la
+distribución de la nieve). Pregunta enviada a Jesús el 30-11-2026. Hasta
+entonces, el nivel de la red B es el más fiable de los dos.

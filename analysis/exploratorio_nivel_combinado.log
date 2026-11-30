@@ -1,0 +1,19 @@
+  2024 20240125 S 0.39 obs 0.163 | est 0.121 B 0.572 media 0.347 res 0.121 | E est +0.310 B -2.709 media +0.033 res +0.310
+  2024 20240213 S 0.84 obs 0.602 | est 0.319 B 0.258 media 0.289 res 0.319 | E est -0.208 B -0.573 media -0.376 res -0.208
+  2024 20240307 S 2.09 obs 1.325 | est 0.866 B 0.861 media 0.863 res 0.866 | E est +0.274 B +0.261 media +0.269 res +0.274
+  2024 20240314 S 2.48 obs 1.553 | est 1.037 B 1.015 media 1.026 res 1.037 | E est +0.199 B +0.167 media +0.183 res +0.199
+  2024 20240405 S 2.42 obs 1.516 | est 1.011 B 1.138 media 1.074 res 1.011 | E est +0.322 B +0.468 media +0.400 res +0.322
+  2024 20240508 S 1.46 obs 0.641 | est 0.590 B 0.794 media 0.692 res 0.590 | E est +0.408 B +0.401 media +0.440 res +0.408
+  2024 20240605 S 0.02 obs 0.164 | est 0.000 B 0.300 media 0.150 res 0.300 | E est -0.539 B +0.414 media +0.128 res +0.414
+  2025 20250317 S 1.56 obs 1.260 | est 0.635 B 1.050 media 0.843 res 0.635 | E est -0.357 B +0.356 media +0.077 res -0.357
+  2025 20250327 S 1.64 obs 1.160 | est 0.669 B 1.045 media 0.857 res 0.669 | E est -0.141 B +0.417 media +0.216 res -0.141
+  2025 20250401 S 1.54 obs 1.442 | est 0.627 B 1.220 media 0.923 res 0.627 | E est -0.467 B +0.364 media +0.058 res -0.467
+  2025 20250424 S 1.25 obs 0.989 | est 0.498 B 0.988 media 0.743 res 0.498 | E est -0.108 B +0.379 media +0.248 res -0.108
+  2025 20250521 S 0.03 obs 0.342 | est 0.000 B 0.560 media 0.280 res 0.560 | E est -0.905 B +0.082 media +0.187 res +0.082
+Controles superados (2024: estación sola y red sola; 2025: red sola)
+2024: R2 E est 0.5340 B 0.4650 media 0.5358 res 0.5485 | R2 A est 0.5082 B 0.4252 media 0.4802 res 0.5017
+      error nivel est 0.289/-0.289 B 0.346/-0.147 media 0.285/-0.218 res 0.285/-0.246
+2025: R2 E est -0.1447 B 0.4410 media 0.2503 res -0.0967 | R2 A est -0.1109 B 0.4002 media 0.2256 res -0.1428
+      error nivel est 0.553/-0.553 B 0.153/-0.066 media 0.309/-0.309 res 0.528/-0.441
+Criterio: {'media_supera_a_ambas_2024': True, 'media_supera_a_ambas_2025': False, 'merece_seguir': False}
+Resultados: analysis/exploratorio_nivel_combinado.json
