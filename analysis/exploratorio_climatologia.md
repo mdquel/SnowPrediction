@@ -375,3 +375,95 @@ aquí es, si acaso, algo optimista. Junto con la prueba 2 (2022–2023,
 independiente) y la 3 (2025, descriptiva), las tres apuntan en la misma
 dirección. La decisión sigue siendo 2026, con la regla registrada antes y
 hablada con Hernán.
+
+## Prueba 5: nivel a partir del telenivómetro de la CHE (validación 2024)
+
+Registrado el 30-11-2026, **antes de calcular**. Exploratoria.
+
+**Pregunta.** ¿El telenivómetro da un nivel del día mejor que el de la red B?
+¿Cuánto mejora el mapa al usarlo con la regla E?
+
+**Datos.** Espesor medio diario del telenivómetro CHE N002 (columna MEDIA, en
+cm; `Articulo 1/Data/izas/LiDAR/Meteo/2026-11-30_jesus`), en cada fecha de
+vuelo. Nivel observado L de cada vuelo (media del mosaico), con la misma
+definición que en las pruebas 2 y 4. No se lee nada posterior al 30-09-2024.
+
+**Calibración (solo 2021–2023).** Con las 13 fechas de vuelo que tienen dato
+de la estación (faltan el 16-03-2023 y el 28-03-2023):
+- Principal: recta L = a·S + b, con el resultado limitado a ≥ 0.
+- Secundaria: proporcional, L = a·S.
+
+Los coeficientes se fijan con 2021–2023 y no se tocan después.
+
+**Evaluación en 2024 (7 fechas).**
+1. Nivel: error medio absoluto y sesgo del nivel de la estación, frente al
+   nivel de la red B (media de las 3 semillas, de la prueba 4).
+2. Mapa: sumar (A) y regla E con el nivel de la estación; mismas métricas y
+   misma climatología que la prueba 4.
+
+**Criterio para seguir por esta vía:** el nivel de la estación tiene menos
+error que el de B en 2024 **y** el R² de E con ese nivel supera al de E con el
+nivel de B (0,465).
+
+**Controles.** Con el nivel observado se reproduce el techo de 2024
+(0,679 / 0,721). Ninguna fecha usada es posterior al 30-09-2024.
+
+### Resultados de la prueba 5 (calculado el 30-11-2026)
+
+Script `scripts/exploratorio_nivel_estacion.py`; resultados en
+`analysis/exploratorio_nivel_estacion.json` y `.log`. **Control superado**
+(con el nivel observado sale el techo de 2024).
+
+**Calibración (13 fechas de 2021–2023):** recta L = 0,437·S − 0,047;
+proporcional L = 0,415·S. Es decir, la nieve media de la zona volada es
+algo menos de la mitad de lo que marca la estación.
+
+**Error del nivel en 2024 (7 fechas):**
+
+| Nivel | Error medio absoluto (m) | Sesgo (m) |
+|---|---|---|
+| Estación, recta (principal) | 0,289 | −0,289 |
+| Estación, proporcional | 0,277 | −0,277 |
+| Red B (media de semillas) | 0,346 | −0,147 |
+
+**Mapa 2024, píxeles con nieve (R²):**
+
+| Nivel | Sumar (A) | Regla E |
+|---|---|---|
+| Observado (techo) | 0,679 | 0,721 |
+| **Estación, recta** | 0,508 | **0,534** |
+| Estación, proporcional | 0,505 | 0,541 |
+| Red B (prueba 4) | 0,425 | 0,465 |
+
+**Criterio: se cumple.** El nivel de la estación tiene menos error que el de B
+(0,289 frente a 0,346 m) y E con ese nivel da 0,534, frente a 0,465.
+
+**Por fecha** (nivel en m; R² de E):
+
+| Fecha | Estación S | L obs. | L estación | L red B | E estación | E red B |
+|---|---|---|---|---|---|---|
+| 25-01-2024 | 0,39 | 0,163 | 0,121 | 0,572 | +0,310 | −2,709 |
+| 13-02-2024 | 0,84 | 0,602 | 0,319 | 0,258 | −0,208 | −0,573 |
+| 07-03-2024 | 2,09 | 1,325 | 0,866 | 0,861 | +0,274 | +0,261 |
+| 14-03-2024 | 2,48 | 1,553 | 1,037 | 1,015 | +0,199 | +0,167 |
+| 05-04-2024 | 2,42 | 1,516 | 1,011 | 1,138 | +0,322 | +0,468 |
+| 08-05-2024 | 1,46 | 0,641 | 0,590 | 0,794 | +0,408 | +0,401 |
+| 05-06-2024 | 0,02 | 0,164 | 0,000 | 0,300 | −0,539 | +0,414 |
+
+**Lectura.**
+- La estación acierta donde la red falla más: el 25-01-2024 da 0,12 m
+  (real 0,16) cuando la red da 0,57; el R² de E pasa de −2,7 a +0,3.
+- Pero se queda corta en **todas** las fechas (sesgo = error medio). Con la
+  relación de 2021–2023, en 2024 subestima en torno a 0,5 m los días de mucha
+  nieve. Es el cambio entre años que ya se veía (ver correo a Jesús sobre el
+  sensor).
+- Falla cuando la estación ya no tiene nieve: el 05-06-2024 marca 2 cm, el
+  nivel sale 0 y la regla E multiplica por cero (R² −0,54). Ahí la red da
+  mejor nivel (+0,41).
+- Los errores de la estación y de la red son distintos y en parte
+  complementarios: la red falla a principio de temporada y la estación al
+  final y por defecto. Eso sugiere probar una combinación de los dos niveles
+  (posible prueba 6, a registrar antes de calcular).
+
+**Cautelas.** 13 fechas para calibrar y 7 para evaluar. Falta saber por qué
+cambia la relación de la estación entre años (pregunta enviada a Jesús).

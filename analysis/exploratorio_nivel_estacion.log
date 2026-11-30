@@ -1,0 +1,14 @@
+Calibración con 13 fechas de 2021-2023 (sin estación: ['20230316', '20230328'])
+  recta L = 0.4373 S + -0.0471 | proporcional L = 0.4154 S
+  20240125 S 0.39 | L obs 0.163 lin 0.121 prop 0.160 B 0.572 Cm 0.691 | R2 lin A -0.613 E +0.310  prop E +0.438
+  20240213 S 0.84 | L obs 0.602 lin 0.319 prop 0.348 B 0.258 Cm 0.676 | R2 lin A -0.629 E -0.208  prop E -0.074
+  20240307 S 2.09 | L obs 1.325 lin 0.866 prop 0.867 B 0.861 Cm 0.730 | R2 lin A +0.274 E +0.274  prop E +0.277
+  20240314 S 2.48 | L obs 1.553 lin 1.037 prop 1.030 B 1.015 Cm 0.742 | R2 lin A +0.199 E +0.199  prop E +0.189
+  20240405 S 2.42 | L obs 1.516 lin 1.011 prop 1.005 B 1.138 Cm 0.744 | R2 lin A +0.322 E +0.322  prop E +0.314
+  20240508 S 1.46 | L obs 0.641 lin 0.590 prop 0.605 B 0.794 Cm 0.845 | R2 lin A +0.418 E +0.408  prop E +0.417
+  20240605 S 0.02 | L obs 0.164 lin 0.000 prop 0.007 B 0.300 Cm 0.897 | R2 lin A +0.268 E -0.539  prop E -0.497
+Control superado: con el nivel observado se reproduce el techo 2024
+Error del nivel en 2024: {'lin': {'MAE_m': 0.28875, 'sesgo_m': -0.28875}, 'prop': {'MAE_m': 0.277484, 'sesgo_m': -0.277484}, 'B': {'MAE_m': 0.34604, 'sesgo_m': -0.146542}}
+{'obs_A': 0.678742, 'obs_E': 0.721245, 'lin_A': 0.508246, 'lin_E': 0.533997, 'prop_A': 0.504942, 'prop_E': 0.541255}
+Criterio: {'MAE_estacion_menor_que_B': True, 'R2_E_estacion': 0.533997, 'R2_E_nivel_B': 0.464977, 'merece_seguir': True}
+Resultados: analysis/exploratorio_nivel_estacion.json
