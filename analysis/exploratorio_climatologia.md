@@ -539,3 +539,70 @@ pero no en 2025.
 movido o recalibrado, cambio del entorno, o variabilidad real de la
 distribución de la nieve). Pregunta enviada a Jesús el 30-11-2026. Hasta
 entonces, el nivel de la red B es el más fiable de los dos.
+
+## Prueba 7: nivel a partir de sondeos simulados (validación 2024)
+
+Registrado el 7-12-2026, **antes de calcular**. Exploratoria.
+
+**Pregunta.** ¿Cuántos sondeos de campo del mismo día hacen falta para que el
+mapa con la regla E se acerque al techo (0,721 con el nivel real)? ¿Mejora
+medir también el contraste, como Pflug y Lundquist (2020)?
+
+**Sondeos simulados.** En cada fecha de 2024 se toman N píxeles al azar entre
+los píxeles volados del mapa real (N = 5, 10, 25 y 100). Para cada N se repite
+el sorteo 100 veces (semilla fija) y se informa la mediana y el rango 10–90 %.
+
+**Dos versiones:**
+- a. Solo nivel: L = media de max(0, valor) en los N puntos; mapa con la
+  regla E, sin cambiarla.
+- b. Nivel y contraste (Pflug): recta por mínimos cuadrados entre el valor de
+  los N puntos y la climatología en esos puntos; HS = máx(0, a + b·C).
+
+**Climatología y métricas:** las de las pruebas 4 y 5 (clim_v1 de 2021–2023,
+mosaicos por fecha, R² y RMSE en píxeles con nieve). Los píxeles sorteados se
+quedan en la evaluación (con 100 puntos, menos del 0,01 % de cada mapa).
+
+**Referencias:** regla E con el nivel de la red B, 0,465; con el nivel real,
+0,721.
+
+**Qué se mira:** con cuántos puntos la versión a alcanza R² ≥ 0,70, y si la b
+supera a la a con el mismo número de puntos. Descriptiva: no cambia nada del
+protocolo.
+
+**Control:** con todos los píxeles volados, la versión a reproduce el techo de
+la prueba 2 (0,721).
+
+### Resultados de la prueba 7 (calculado el 7-12-2026)
+
+Script `scripts/exploratorio_sondeos_simulados.py`; resultados en
+`analysis/exploratorio_sondeos_simulados.json` y `.log`. **Control superado:**
+con todos los píxeles, la versión a da 0,721244 (exacto 0,721245, prueba 2
+0,721245).
+
+**R² 2024 en píxeles con nieve** (mediana de 100 sorteos; entre corchetes,
+rango 10–90 %; RMSE mediano en m):
+
+| Sondeos por fecha | a. Solo nivel + regla E | b. Recta de Pflug | b mejor que a |
+|---|---|---|---|
+| 5 | 0,612 [0,456–0,687]; 0,51 m | 0,583 [0,339–0,691]; 0,52 m | 46/100 |
+| 10 | 0,655 [0,581–0,697]; 0,48 m | 0,683 [0,584–0,714]; 0,46 m | 72/100 |
+| 25 | **0,700** [0,676–0,715]; 0,44 m | 0,728 [0,701–0,740]; 0,42 m | 89/100 |
+| 100 | 0,715 [0,704–0,720]; 0,43 m | 0,746 [0,735–0,750]; 0,41 m | 100/100 |
+| Todos los píxeles | 0,721 | 0,754 | — |
+
+Referencia: regla E con el nivel de la red B, 0,465.
+
+**Lectura.**
+- **Con solo 5 sondeos por fecha el mapa ya mejora mucho al de la red:**
+  mediana 0,61 frente a 0,465, aunque con mucha variación según dónde caigan.
+- **Con 25 sondeos se alcanza el techo práctico:** la versión a llega a 0,70
+  (el umbral registrado), con poca variación (0,68–0,72).
+- **Medir el contraste ayuda a partir de 10 puntos:** con 25 la recta de
+  Pflug da 0,73 y con todos los píxeles 0,754, por encima del techo de la
+  regla E (0,721). Es decir, la regla E acierta el lado (sumar/multiplicar)
+  pero no el contraste óptimo; con 5 puntos la recta es inestable y es peor.
+
+**Cautelas.** Sondeos perfectos (sin error de medida ni de posición) y
+repartidos al azar por toda la zona volada; en el campo los puntos suelen ir
+agrupados por accesibilidad, lo que Pflug y Lundquist (2020) señalan como
+peor. Solo 2024 y exploratoria.

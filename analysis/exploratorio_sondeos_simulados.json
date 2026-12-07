@@ -1,0 +1,123 @@
+{
+  "descripcion": "Prueba 7 (exploratoria): nivel a partir de sondeos simulados. Fuera del protocolo 2026.",
+  "control": {
+    "R2_exacto": 0.721245,
+    "R2_intervalos": 0.721244,
+    "techo_prueba2": 0.721245
+  },
+  "todos_los_pixeles": {
+    "a_regla_E": 0.721244,
+    "b_recta_Pflug": 0.753834,
+    "b_RMSE": 0.40283
+  },
+  "por_N": {
+    "5": {
+      "a_regla_E": {
+        "R2": {
+          "mediana": 0.612018,
+          "p10": 0.456258,
+          "p90": 0.686913
+        },
+        "RMSE": {
+          "mediana": 0.505723,
+          "p10": 0.454297,
+          "p90": 0.598691
+        }
+      },
+      "b_recta_Pflug": {
+        "R2": {
+          "mediana": 0.583409,
+          "p10": 0.338509,
+          "p90": 0.69116
+        },
+        "RMSE": {
+          "mediana": 0.524037,
+          "p10": 0.451205,
+          "p90": 0.660342
+        }
+      },
+      "b_mejor_que_a_en_repeticiones": "46/100"
+    },
+    "10": {
+      "a_regla_E": {
+        "R2": {
+          "mediana": 0.655015,
+          "p10": 0.581097,
+          "p90": 0.697256
+        },
+        "RMSE": {
+          "mediana": 0.476876,
+          "p10": 0.44673,
+          "p90": 0.525482
+        }
+      },
+      "b_recta_Pflug": {
+        "R2": {
+          "mediana": 0.683037,
+          "p10": 0.58447,
+          "p90": 0.71415
+        },
+        "RMSE": {
+          "mediana": 0.457101,
+          "p10": 0.434087,
+          "p90": 0.52337
+        }
+      },
+      "b_mejor_que_a_en_repeticiones": "72/100"
+    },
+    "25": {
+      "a_regla_E": {
+        "R2": {
+          "mediana": 0.699707,
+          "p10": 0.676194,
+          "p90": 0.715399
+        },
+        "RMSE": {
+          "mediana": 0.444918,
+          "p10": 0.433137,
+          "p90": 0.462008
+        }
+      },
+      "b_recta_Pflug": {
+        "R2": {
+          "mediana": 0.727971,
+          "p10": 0.70107,
+          "p90": 0.740205
+        },
+        "RMSE": {
+          "mediana": 0.423462,
+          "p10": 0.41383,
+          "p90": 0.443907
+        }
+      },
+      "b_mejor_que_a_en_repeticiones": "89/100"
+    },
+    "100": {
+      "a_regla_E": {
+        "R2": {
+          "mediana": 0.714932,
+          "p10": 0.703627,
+          "p90": 0.720177
+        },
+        "RMSE": {
+          "mediana": 0.433493,
+          "p10": 0.429486,
+          "p90": 0.442004
+        }
+      },
+      "b_recta_Pflug": {
+        "R2": {
+          "mediana": 0.745743,
+          "p10": 0.734568,
+          "p90": 0.750039
+        },
+        "RMSE": {
+          "mediana": 0.409396,
+          "p10": 0.405923,
+          "p90": 0.418296
+        }
+      },
+      "b_mejor_que_a_en_repeticiones": "100/100"
+    }
+  }
+}

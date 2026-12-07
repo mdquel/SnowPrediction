@@ -1,0 +1,14 @@
+  20240125: 5702766 píxeles volados, 4327841 píxeles con nieve evaluados, 3213 intervalos
+  20240213: 5820693 píxeles volados, 5797453 píxeles con nieve evaluados, 3309 intervalos
+  20240307: 3169985 píxeles volados, 3149811 píxeles con nieve evaluados, 2475 intervalos
+  20240314: 4902737 píxeles volados, 4826565 píxeles con nieve evaluados, 2544 intervalos
+  20240405: 1631941 píxeles volados, 1619157 píxeles con nieve evaluados, 3089 intervalos
+  20240508: 3312243 píxeles volados, 2785019 píxeles con nieve evaluados, 2498 intervalos
+  20240605: 1733882 píxeles volados, 641113 píxeles con nieve evaluados, 2512 intervalos
+Control: exacto 0.721245, por intervalos 0.721244, prueba 2 0.721245
+N=  5: a R2 0.612 [0.456, 0.687] | b R2 0.583 [0.339, 0.691]
+N= 10: a R2 0.655 [0.581, 0.697] | b R2 0.683 [0.584, 0.714]
+N= 25: a R2 0.700 [0.676, 0.715] | b R2 0.728 [0.701, 0.740]
+N=100: a R2 0.715 [0.704, 0.720] | b R2 0.746 [0.735, 0.750]
+Todos los píxeles: a 0.7212 | b 0.7538
+Resultados: analysis/exploratorio_sondeos_simulados.json
