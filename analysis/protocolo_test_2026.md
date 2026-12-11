@@ -516,12 +516,45 @@ Fuentes: `results/dos_cabezas_v2/*/*_metrics.json`, `*_history.json`,
   hiperparámetros, 50 épocas, semillas 7, 42 y 123, `save_initial` y elección
   de época por validación. Los niveles L(d) y C̄(d) se recalculan con la
   clim_v1.
+  La versión reentrenada se llama dc3 (configs con `--variante dc3`,
+  resultados en `results/dos_cabezas_v3`).
 - *Consecuencia.* Las fechas de 2021 no tienen climatología y quedan fuera de
   la pérdida: la red entrena con menos fechas.
 - *Red para 2026.* La versión causal sustituye a dc2 como red para 2026, sea
   cual sea su resultado. Se decide ahora, antes de ver nada. dc1 y dc2 quedan
   como registro.
 - *Antes de entrenar* se repiten las comprobaciones de 8.14.
+
+### Registro — 11-12-2026: regla de combinación según el nivel (regla E)
+
+Registrado el 11-12-2026, antes de abrir 2026. Comentado con Hernán por correo
+el 7-12-2026.
+
+**8.19. Regla E como modelo adicional.** Se añade a la tabla del apartado 4 un
+modelo más, la **combinación con regla E**:
+
+HS = máx(0, L + w · (C − C̄)), con w = mín(1, L / C̄)
+
+- C: climatología clim_v1 (media de los vuelos de 2021–2023), la misma que usa
+  la combinación.
+- L: media de la predicción de la red B en los píxeles volados de cada fecha;
+  el mismo nivel que usa la combinación, con las 3 semillas.
+- C̄: media de C en esos mismos píxeles.
+
+Multiplica cuando la fecha tiene menos nieve que la climatología y suma cuando
+tiene más. No tiene parámetros que ajustar. Se calcula igual que en
+`scripts/exploratorio_regla_e_2025.py`.
+
+*Origen.* Pruebas exploratorias 2 a 4 de `analysis/exploratorio_climatologia.md`:
+mejora a la combinación en 2022–2023 con el nivel real (0,484 → 0,548), en
+2024 con el nivel de B (0,425 → 0,465) y en 2025 con el nivel de B, solo
+descriptivo (0,400 → 0,441).
+
+*Métricas.* Las del apartado 5, sin cambios.
+
+*Criterio 6 (nuevo).* La combinación con regla E supera a la combinación tal
+cual, con el mismo criterio que el 1: diferencia de medias de R² mayor que
+0,0125 **y** mejora en las 3 semillas. Los criterios 1 a 5 no cambian.
 
 ## 9. Huellas MD5 de los mapas recibidos
 
