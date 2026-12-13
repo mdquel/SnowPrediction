@@ -556,6 +556,25 @@ descriptivo (0,400 → 0,441).
 cual, con el mismo criterio que el 1: diferencia de medias de R² mayor que
 0,0125 **y** mejora en las 3 semillas. Los criterios 1 a 5 no cambian.
 
+### Registro — 13-12-2026: exposición a resultados de 2026 de otro trabajo
+
+**8.20. Exposición a resultados de 2026 de otro trabajo.** El 13-12-2026 recibí
+el borrador del artículo de transferencia Davos–Izas (H. Díaz, correo del
+13-12-2026), que usa la temporada 2025-26 de Izas como test. Al leerlo he visto,
+de ese test:
+
+- la correlación media por tesela de una ResUNet++ con los mismos 26 canales,
+  entrenada en Izas (0.819) y transferida desde Davos (0.570), y la de un RF (0.744);
+- el rango por fecha del área volada (1.44–6.47 km²), de la HS media (0.53–2.52 m)
+  y de la fracción con nieve (59–100 %) de los 8 vuelos de 2026;
+- el mapa observado y las predicciones del 12-03-2026 (Fig. 6 del borrador).
+
+No he abierto los mapas de 2026: sus MD5 siguen siendo los de la sección 9.
+Ningún modelo, regla ni criterio de este protocolo se ha cambiado después de esta
+lectura. Todos se fijaron antes; el último, la regla E (8.19), el 11-12-2026.
+Las métricas de ese borrador (correlación por tesela, nivel multiplicativo)
+no son las de este protocolo, y no se usan para decidir nada aquí.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```
