@@ -575,6 +575,72 @@ lectura. Todos se fijaron antes; el último, la regla E (8.19), el 11-12-2026.
 Las métricas de ese borrador (correlación por tesela, nivel multiplicativo)
 no son las de este protocolo, y no se usan para decidir nada aquí.
 
+### Enmienda 4 — 22-12-2026 (antes de abrir los datos de 2026)
+
+Motivo: decisiones de redacción de la sección 4 del artículo (22-12-2026).
+No cambia ningún modelo, dato ni criterio ya fijado: añade dos referencias y
+una métrica descriptivas, y deja constancia de que la red de dos cabezas no se
+evalúa.
+
+**8.21. Referencias descriptivas: Random Forest y mejor canal.** Se añaden a
+la tabla del apartado 4, sin criterio asociado, con el mismo diseño que el
+artículo de transferencia Davos–Izas para que los dos trabajos se puedan
+comparar.
+
+- *Random Forest (RF).* Entradas: los mismos 26 canales que la red B.
+  Entrenamiento con las teselas de entrenamiento (temporadas 2021–2023),
+  con 150 píxeles válidos al azar por tesela (semilla 42). Hiperparámetros,
+  los de la Tabla 4 del borrador Davos–Izas (13-12-2026): 300 árboles,
+  profundidad máxima 15, log2 de las variables en cada división y una
+  muestra mínima por hoja. Lo entrenamos nosotros con nuestro código, una
+  sola vez y antes de abrir 2026, y se evalúa con las mismas métricas,
+  píxeles y teselas que el resto de modelos.
+- *Mejor canal.* Para cada uno de los 26 canales de B se calcula la
+  correlación de Pearson con la HS en los píxeles con nieve de entrenamiento
+  (2021–2023). Se elige el de mayor valor absoluto, con su signo. La elección
+  se hace solo con datos de entrenamiento y queda fijada antes de abrir 2026.
+  Como un canal no está en metros, solo se informa la correlación de patrón
+  por tesela (8.1.1); no se calculan para él R², SPAEF, RMSE, MAE ni la
+  descomposición de 8.22.
+- En 2025 los dos son descriptivos, igual que en 2026.
+
+**8.22. Descomposición del error por fecha (Murphy, 1988).** Métrica
+descriptiva para todos los modelos del apartado 4, de 8.19 y el RF, con la
+mejor época y con la última, tal cual, en 2025 y en 2026. Usa los mismos
+píxeles que el R² (con nieve, HS > 0,01 m, y dato válido).
+
+Para cada fecha d, con n_d píxeles, observación o y predicción p:
+
+- b_d = media(p) − media(o), el error de nivel de la fecha;
+- σ_d y σ̂_d, desviaciones típicas poblacionales de o y de p en la fecha;
+- r_d, correlación de Pearson entre o y p en la fecha.
+
+El error cuadrático de cada fecha se descompone sin resto:
+
+    SSE_d = n_d · [ b_d² + (σ̂_d − r_d·σ_d)² + (1 − r_d²)·σ_d² ]
+
+Sumando sobre las fechas:
+
+- Nivel: N = Σ n_d · b_d²
+- Amplitud: A = Σ n_d · (σ̂_d − r_d·σ_d)²
+- Patrón: P = Σ n_d · (1 − r_d²)·σ_d²
+
+y, con SST la suma de cuadrados de o respecto a su media global (la misma que
+usa el R² acumulado del código de evaluación):
+
+    R² = 1 − (N + A + P) / SST
+
+Se informan N/SST, A/SST y P/SST. Por construcción, el patrón solo mide el
+dibujo dentro de cada fecha, y el nivel, cuánta nieve hay en cada fecha.
+
+*Control:* 1 − (N + A + P)/SST reproduce el R² de la tabla de cada modelo con
+una diferencia menor que 10⁻⁶. Si no, se corrige el cálculo antes de informar.
+
+**8.23. Red de dos cabezas.** dc3 (8.18) no se entrena antes de abrir 2026.
+Según el apartado 4, no se evalúa en este test y el criterio 5 no se informa.
+dc1 y dc2 quedan como registro; sus resultados de 2025 (8.16 y 8.17) y el
+techo de 8.15 son descriptivos y pueden citarse como tales.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```
