@@ -6,8 +6,10 @@
 # Solo CPU: no necesita GPU. En el portatil no se puede (torch no esta y la
 # directiva de Windows bloquea scipy/sklearn).
 #
-#   1. datos: enlaza images, masks, sat_v2 y el CSV en <repo>/dataset_v4_ms_sx200
-#      y comprueba el reparto (4241 de entrenamiento, 220 de test)
+#   1. datos: baja de Kaggle images, masks, sat_v2 y los CSV (salta si ya
+#      estan), los enlaza en <repo>/dataset_v4_ms_sx200 y comprueba el reparto
+#      (4241 de entrenamiento, 220 de test). Kaggle tiene las teselas de 2024
+#      anteriores a la regeneracion: no importa, aqui no se usa 2024
 #   2. comprueba con el manifiesto (MD5) que las teselas de entrenamiento y de
 #      test son las del repositorio; las de 2024 no se usan y no se miran
 #   3. comprueba que esta la prediccion de B (s42) que usan los controles
@@ -25,7 +27,8 @@ set -euo pipefail
 
 WORK="${WORK:-/workspace}"
 REPO="$WORK/SnowPrediction"
-SRC="${SRC:-$WORK/kaggle_data/dataset_v4_ms_sx200/dataset_v4_ms_sx200}"
+DATA="$WORK/kaggle_data"
+KAGGLE_DS="martinezdequel/articulo-1-data"
 MAN=analysis/manifest_dataset_v4_ms_sx200_regen2024.csv
 BREF=results/regen2024/sat_v2/resunetpp_sat2_B_s42/resunetpp_sat2_B_s42_predictions.npz
 log() { echo "[$(date '+%F %T')] $*"; }
@@ -40,13 +43,31 @@ for f in scripts/entradas_b.py scripts/mejor_canal.py scripts/rf_referencia.py "
 done
 
 # --- 1. datos -------------------------------------------------------------------
+# Descarga de Kaggle (solo images, masks, sat_v2 y CSV), como en vast_run_sat_v2.sh
+pip install -q "kaggle==1.6.17"
+[ -f "$HOME/.kaggle/kaggle.json" ] || { echo "STOP: falta ~/.kaggle/kaggle.json"; exit 1; }
+chmod 600 "$HOME/.kaggle/kaggle.json"
+mkdir -p "$DATA"
+if [ ! -f "$DATA/.descomprimido" ]; then
+  log "Descargando $KAGGLE_DS (ficheros necesarios)"
+  python scripts/kaggle_fetch_files.py "$KAGGLE_DS" "$DATA"
+  touch "$DATA/.descomprimido"
+fi
+SRC=$(find "$DATA" -type f -name dataset_v4_ms_sx200.csv -printf '%h\n' | while read -r d; do
+        [ -d "$d/images" ] && [ -d "$d/masks" ] && echo "$d"; done | head -1)
+SAT=$(find "$DATA" -type d -name sat_v2 | while read -r d; do
+        ls "$d"/*.npy >/dev/null 2>&1 && echo "$d"; done | head -1)
+[ -n "$SRC" ] || { echo "STOP: no encuentro dataset_v4_ms_sx200 (images, masks y CSV)"; exit 1; }
+[ -n "$SAT" ] || { echo "STOP: no encuentro la carpeta sat_v2 con los .npy"; exit 1; }
+log "Dataset: $SRC"
+log "sat_v2 : $SAT"
 DS="$REPO/dataset_v4_ms_sx200"
 mkdir -p "$DS"
-for x in images masks sat_v2 dataset_v4_ms_sx200.csv; do
-  [ -e "$SRC/$x" ] || { echo "STOP: falta $SRC/$x"; exit 1; }
+for x in images masks dataset_v4_ms_sx200.csv; do
   if [ -e "$DS/$x" ] && [ ! -L "$DS/$x" ]; then echo "STOP: $DS/$x existe y no es un enlace"; exit 1; fi
   ln -sfn "$SRC/$x" "$DS/$x"
 done
+ln -sfn "$SAT" "$DS/sat_v2"
 
 # --- 2. reparto y manifiesto -------------------------------------------------------
 pip install -q pyyaml scikit-learn joblib pandas
