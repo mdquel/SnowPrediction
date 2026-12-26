@@ -1,0 +1,228 @@
+{
+  "descripcion": "Mejor canal, protocolo 2026: 8.21 con la elección de 8.24 (media de la correlación por tesela en entrenamiento, 2021-2023). En 2025, solo correlación de patrón por tesela (8.1.1). Descriptivo.",
+  "eleccion": {
+    "canal": "TPI_1m",
+    "indice": 4,
+    "posicion_en_B": 4,
+    "signo": -1,
+    "r_entrenamiento": -0.4746
+  },
+  "test_2025": {
+    "corr_media": 0.5220849553577148,
+    "corr_mediana": 0.5308131550027759,
+    "n_teselas_definida": 220,
+    "n_teselas": 220,
+    "corr_media_constante_a_0": 0.5220849553577148
+  },
+  "criterio_inicial_8_21": {
+    "eleccion": {
+      "canal": "pers_nieve_15d",
+      "indice": 24,
+      "posicion_en_B": 20,
+      "signo": 1,
+      "r_entrenamiento": 0.3919
+    },
+    "test_2025": {
+      "corr_media": 0.21474188744664613,
+      "corr_mediana": 0.18974636285426438,
+      "n_teselas_definida": 67,
+      "n_teselas": 220,
+      "corr_media_constante_a_0": 0.06539866572238769
+    },
+    "nota": "Sustituido por 8.24 (Enmienda 5, 23-12-2026)."
+  },
+  "entrenamiento": {
+    "teselas_con_10_o_mas_pixeles_nieve": 4241,
+    "pixeles_nieve": 224787151,
+    "min_pixeles_nieve_por_tesela": 10
+  },
+  "r_entrenamiento_26_canales": [
+    {
+      "canal": "TPI_1m",
+      "indice": 4,
+      "r_media_por_tesela": -0.4746,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.3753
+    },
+    {
+      "canal": "contexto_5m_5",
+      "indice": 21,
+      "r_media_por_tesela": -0.2337,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.1905
+    },
+    {
+      "canal": "Sx200_6",
+      "indice": 11,
+      "r_media_por_tesela": 0.2009,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.2024
+    },
+    {
+      "canal": "contexto_5m_3",
+      "indice": 19,
+      "r_media_por_tesela": -0.1971,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.0723
+    },
+    {
+      "canal": "Sx200_7",
+      "indice": 12,
+      "r_media_por_tesela": 0.1709,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.087
+    },
+    {
+      "canal": "pers_nieve_60d",
+      "indice": 26,
+      "r_media_por_tesela": 0.1622,
+      "fraccion_teselas_definida": 0.673,
+      "r_pixeles_juntos": 0.3127
+    },
+    {
+      "canal": "Sx200_8",
+      "indice": 13,
+      "r_media_por_tesela": 0.1567,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.0212
+    },
+    {
+      "canal": "pers_nieve_30d",
+      "indice": 25,
+      "r_media_por_tesela": 0.1526,
+      "fraccion_teselas_definida": 0.615,
+      "r_pixeles_juntos": 0.3473
+    },
+    {
+      "canal": "pers_nieve_15d",
+      "indice": 24,
+      "r_media_por_tesela": 0.1518,
+      "fraccion_teselas_definida": 0.571,
+      "r_pixeles_juntos": 0.3919
+    },
+    {
+      "canal": "northness",
+      "indice": 2,
+      "r_media_por_tesela": -0.1403,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.0535
+    },
+    {
+      "canal": "Sx200_5",
+      "indice": 10,
+      "r_media_por_tesela": 0.1339,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.1643
+    },
+    {
+      "canal": "sat_nieve",
+      "indice": 22,
+      "r_media_por_tesela": 0.1167,
+      "fraccion_teselas_definida": 0.386,
+      "r_pixeles_juntos": 0.2365
+    },
+    {
+      "canal": "Sx200_4",
+      "indice": 9,
+      "r_media_por_tesela": 0.0902,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.1118
+    },
+    {
+      "canal": "contexto_5m_4",
+      "indice": 20,
+      "r_media_por_tesela": 0.0745,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.0244
+    },
+    {
+      "canal": "Sx200_1",
+      "indice": 6,
+      "r_media_por_tesela": 0.0679,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.0305
+    },
+    {
+      "canal": "DEM",
+      "indice": 0,
+      "r_media_por_tesela": -0.0602,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.208
+    },
+    {
+      "canal": "pendiente",
+      "indice": 1,
+      "r_media_por_tesela": -0.0562,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.031
+    },
+    {
+      "canal": "eastness",
+      "indice": 3,
+      "r_media_por_tesela": 0.0528,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.0352
+    },
+    {
+      "canal": "contexto_5m_2",
+      "indice": 18,
+      "r_media_por_tesela": -0.0497,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": -0.026
+    },
+    {
+      "canal": "contexto_5m_1",
+      "indice": 17,
+      "r_media_por_tesela": -0.0467,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.2087
+    },
+    {
+      "canal": "Sx200_3",
+      "indice": 8,
+      "r_media_por_tesela": 0.046,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.0689
+    },
+    {
+      "canal": "Sx200_2",
+      "indice": 7,
+      "r_media_por_tesela": 0.035,
+      "fraccion_teselas_definida": 1.0,
+      "r_pixeles_juntos": 0.0061
+    },
+    {
+      "canal": "frac_despejado_30d",
+      "indice": 28,
+      "r_media_por_tesela": 0.0079,
+      "fraccion_teselas_definida": 0.739,
+      "r_pixeles_juntos": 0.1558
+    },
+    {
+      "canal": "frac_despejado_60d",
+      "indice": 29,
+      "r_media_por_tesela": 0.0079,
+      "fraccion_teselas_definida": 0.859,
+      "r_pixeles_juntos": 0.0873
+    },
+    {
+      "canal": "frac_despejado_15d",
+      "indice": 27,
+      "r_media_por_tesela": 0.0026,
+      "fraccion_teselas_definida": 0.492,
+      "r_pixeles_juntos": 0.1735
+    },
+    {
+      "canal": "sat_observado",
+      "indice": 23,
+      "r_media_por_tesela": 0.0004,
+      "fraccion_teselas_definida": 0.084,
+      "r_pixeles_juntos": 0.078
+    }
+  ],
+  "controles": {
+    "teselas_y_pixeles_iguales_a_B": true,
+    "hs_observada_max_dif_m": 0.0,
+    "superados": true
+  }
+}

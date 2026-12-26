@@ -9,6 +9,11 @@ misma normalización v3 y misma limpieza (data/dataset.py, SnowDatasetEval).
 
 No escribe nada. La usan scripts/rf_referencia.py y scripts/mejor_canal.py.
 
+Sin torch (el portátil): data/dataset.py solo usa torch para convertir los
+arrays al final (torch.from_numpy, torch.zeros) y para la clase base Dataset.
+Si torch no está, se sustituye por un módulo mínimo que hace solo eso; la
+lectura, la limpieza y la normalización siguen siendo las de data/dataset.py.
+
 Devuelve, por tesela:
     x  (26, 256, 256) float32  entradas normalizadas de la red B
     o  (256, 256)     float64  HS observada tras la limpieza (nodata -> 0,
@@ -21,6 +26,7 @@ Devuelve, por tesela:
 
 import os
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +34,36 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+
+
+def _torch_minimo():
+    """Sustituto de torch con lo único que usa data/dataset.py."""
+    class T:
+        def __init__(self, a):
+            self.a = np.asarray(a)
+
+        def numpy(self):
+            return self.a
+
+        def unsqueeze(self, d):
+            return T(np.expand_dims(self.a, d))
+
+    t = types.ModuleType('torch')
+    t.from_numpy = lambda a: T(a)
+    t.zeros = lambda shape, *a, **k: T(np.zeros(shape, np.float32))
+    u = types.ModuleType('torch.utils')
+    ud = types.ModuleType('torch.utils.data')
+    ud.Dataset = type('Dataset', (object,), {})
+    t.utils, u.data = u, ud
+    sys.modules.update({'torch': t, 'torch.utils': u, 'torch.utils.data': ud})
+
+
+try:
+    import torch  # noqa: F401
+    TORCH = 'torch'
+except ImportError:
+    _torch_minimo()
+    TORCH = 'sustituto mínimo (sin torch)'
 
 from data.dataset import SnowDatasetEval, load_splits    # noqa: E402
 

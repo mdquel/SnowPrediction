@@ -641,6 +641,39 @@ Según el apartado 4, no se evalúa en este test y el criterio 5 no se informa.
 dc1 y dc2 quedan como registro; sus resultados de 2025 (8.16 y 8.17) y el
 techo de 8.15 son descriptivos y pueden citarse como tales.
 
+### Enmienda 5 — 23-12-2026 (antes de abrir los datos de 2026)
+
+Motivo: el criterio de elección del mejor canal de 8.21 no usa la misma
+métrica con la que se informa. No cambia ningún modelo, dato ni criterio de
+los apartados 4 a 6.
+
+**8.24. Elección del mejor canal por tesela.** Sustituye a la elección de
+8.21; el resto de 8.21 no cambia.
+
+- *Qué pasó.* Se aplicó el criterio de 8.21 (Pearson con todos los píxeles
+  con nieve de entrenamiento juntos; `scripts/mejor_canal.py`, 23-12-2026).
+  Eligió `pers_nieve_15d` (r = +0,392), casi empatado con `TPI_1m`
+  (r = −0,375). Se vio también su lectura en 2025: correlación por tesela
+  media 0,215, mediana 0,190, definida solo en 67 de 220 teselas, porque el
+  canal es casi constante dentro de cada tesela.
+- *Por qué se cambia.* Con todos los píxeles juntos, la correlación mezcla
+  las diferencias entre fechas (cuánta nieve hay) con el reparto dentro de
+  cada tesela, que es lo que mide la correlación de patrón por tesela (8.1.1)
+  con la que se informa el canal. El criterio se alinea con esa métrica y con
+  el artículo Davos–Izas, que compara con la correlación por tesela. El cambio
+  se decide por esa incoherencia, no por el valor de 2025; 2025 es el test de
+  desarrollo.
+- *Nuevo criterio.* En cada tesela de entrenamiento (2021–2023) con al menos
+  10 píxeles con nieve se calcula el Pearson entre cada canal y la HS en esos
+  píxeles. Si el canal es constante en la tesela, su correlación cuenta como 0
+  (no explica nada del reparto). Se elige el canal con mayor valor absoluto
+  de la media sobre esas teselas, con su signo.
+- *Lectura.* En 2025 y en 2026, la correlación de patrón por tesela (8.1.1)
+  del canal elegido: media y mediana en las teselas donde está definida, el
+  número de esas teselas, y la media con las teselas de canal constante a 0.
+- *Registro.* `analysis/mejor_canal.json` guarda las dos elecciones (la de
+  8.21 y la de 8.24) y la lectura de 2025 de las dos.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```

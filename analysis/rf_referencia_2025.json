@@ -1,0 +1,247 @@
+{
+  "descripcion": "Random Forest de referencia, protocolo 2026 apartado 8.21. Descriptivo en 2025 y en 2026; sin criterio asociado.",
+  "diseno": {
+    "parametros": {
+      "n_estimators": 300,
+      "max_depth": 15,
+      "max_features": "log2",
+      "min_samples_leaf": 1
+    },
+    "random_state": 42,
+    "pixeles_por_tesela": 150,
+    "pixeles": "válidos (dato LiDAR), con o sin nieve",
+    "pixeles_entrenamiento": 636150,
+    "teselas_con_menos_de_150": [],
+    "canales": {
+      "DEM": 0,
+      "pendiente": 1,
+      "northness": 2,
+      "eastness": 3,
+      "TPI_1m": 4,
+      "Sx200_1": 6,
+      "Sx200_2": 7,
+      "Sx200_3": 8,
+      "Sx200_4": 9,
+      "Sx200_5": 10,
+      "Sx200_6": 11,
+      "Sx200_7": 12,
+      "Sx200_8": 13,
+      "contexto_5m_1": 17,
+      "contexto_5m_2": 18,
+      "contexto_5m_3": 19,
+      "contexto_5m_4": 20,
+      "contexto_5m_5": 21,
+      "sat_nieve": 22,
+      "sat_observado": 23,
+      "pers_nieve_15d": 24,
+      "pers_nieve_30d": 25,
+      "pers_nieve_60d": 26,
+      "frac_despejado_15d": 27,
+      "frac_despejado_30d": 28,
+      "frac_despejado_60d": 29
+    },
+    "origen": "Tabla 4 del borrador Davos-Izas (13-12-2026)"
+  },
+  "test_2025": {
+    "tal_cual": {
+      "R2": 0.2729474013685109,
+      "RMSE": 0.6208631305348787,
+      "MAE": 0.460765696332189,
+      "SPAEF": 0.4220385194114142,
+      "corr_media": 0.6050975190813425,
+      "corr_mediana": 0.6393826329599059,
+      "n_teselas": 220,
+      "n": 11933976
+    },
+    "nivel_corregido": {
+      "R2": 0.4050880512424514,
+      "RMSE": 0.5616157785355728,
+      "MAE": 0.4347276059245456,
+      "SPAEF": 0.3702801531586352,
+      "corr_media": 0.6021474304884284,
+      "corr_mediana": 0.6402308368033724,
+      "n_teselas": 220,
+      "n": 11933976
+    },
+    "a_5m": {
+      "R2": 0.2908499070161278,
+      "RMSE": 0.6074384690322817,
+      "MAE": 0.4524994273921316,
+      "SPAEF": 0.41918424726449927,
+      "corr_media": 0.6180826171275245,
+      "corr_mediana": 0.6521687080079225,
+      "n_teselas": 220,
+      "n": 481718
+    },
+    "a_10m": {
+      "R2": 0.29497974064308063,
+      "RMSE": 0.5900576216564926,
+      "MAE": 0.44096176266427517,
+      "SPAEF": 0.38663377109216374,
+      "corr_media": 0.6148803667341244,
+      "corr_mediana": 0.6621876023353632,
+      "n_teselas": 220,
+      "n": 117598
+    },
+    "error_nivel_por_fecha": {
+      "20250317": -0.2965,
+      "20250327": -0.2037,
+      "20250401": -0.416,
+      "20250424": -0.0201,
+      "20250521": 0.3217
+    },
+    "error_nivel_media_abs": 0.25160394875930786
+  },
+  "importancias": [
+    {
+      "canal": "TPI_1m",
+      "indice": 4,
+      "importancia": 0.17382
+    },
+    {
+      "canal": "pers_nieve_15d",
+      "indice": 24,
+      "importancia": 0.11268
+    },
+    {
+      "canal": "pers_nieve_60d",
+      "indice": 26,
+      "importancia": 0.10531
+    },
+    {
+      "canal": "pers_nieve_30d",
+      "indice": 25,
+      "importancia": 0.07691
+    },
+    {
+      "canal": "contexto_5m_1",
+      "indice": 17,
+      "importancia": 0.06552
+    },
+    {
+      "canal": "DEM",
+      "indice": 0,
+      "importancia": 0.06472
+    },
+    {
+      "canal": "sat_nieve",
+      "indice": 22,
+      "importancia": 0.05649
+    },
+    {
+      "canal": "frac_despejado_60d",
+      "indice": 29,
+      "importancia": 0.04598
+    },
+    {
+      "canal": "frac_despejado_15d",
+      "indice": 27,
+      "importancia": 0.03082
+    },
+    {
+      "canal": "contexto_5m_5",
+      "indice": 21,
+      "importancia": 0.02804
+    },
+    {
+      "canal": "frac_despejado_30d",
+      "indice": 28,
+      "importancia": 0.02421
+    },
+    {
+      "canal": "contexto_5m_2",
+      "indice": 18,
+      "importancia": 0.02139
+    },
+    {
+      "canal": "contexto_5m_3",
+      "indice": 19,
+      "importancia": 0.02117
+    },
+    {
+      "canal": "Sx200_6",
+      "indice": 11,
+      "importancia": 0.01943
+    },
+    {
+      "canal": "Sx200_4",
+      "indice": 9,
+      "importancia": 0.01848
+    },
+    {
+      "canal": "Sx200_3",
+      "indice": 8,
+      "importancia": 0.01847
+    },
+    {
+      "canal": "Sx200_5",
+      "indice": 10,
+      "importancia": 0.01805
+    },
+    {
+      "canal": "Sx200_8",
+      "indice": 13,
+      "importancia": 0.01391
+    },
+    {
+      "canal": "Sx200_7",
+      "indice": 12,
+      "importancia": 0.0137
+    },
+    {
+      "canal": "pendiente",
+      "indice": 1,
+      "importancia": 0.01323
+    },
+    {
+      "canal": "contexto_5m_4",
+      "indice": 20,
+      "importancia": 0.01296
+    },
+    {
+      "canal": "northness",
+      "indice": 2,
+      "importancia": 0.01107
+    },
+    {
+      "canal": "Sx200_2",
+      "indice": 7,
+      "importancia": 0.01101
+    },
+    {
+      "canal": "sat_observado",
+      "indice": 23,
+      "importancia": 0.00799
+    },
+    {
+      "canal": "Sx200_1",
+      "indice": 6,
+      "importancia": 0.00774
+    },
+    {
+      "canal": "eastness",
+      "indice": 3,
+      "importancia": 0.0069
+    }
+  ],
+  "ficheros": {
+    "entradas": "C:\\Users\\mdquel\\rf_referencia\\rf_entradas.npz",
+    "md5_entradas": "c777f8a19b83e37da9d4ae28a17ff00a",
+    "modelo": "C:\\Users\\mdquel\\rf_referencia\\rf_referencia.joblib",
+    "md5_modelo": "2140adda2a62ce0fe4c81c0e21c0b679",
+    "predicciones": "C:\\Users\\mdquel\\rf_referencia\\rf_referencia_predictions.npz",
+    "md5_predicciones": "9711319dc5915f1810bd2459389d27a8"
+  },
+  "entorno_entrenamiento": {
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "hilos": 80,
+    "minutos_entrenamiento": 0.6
+  },
+  "controles": {
+    "teselas_validez_y_hs_iguales_a_B": "en el paso extraer",
+    "md5_cadena_entradas_modelo_predicciones": true,
+    "superados": true
+  }
+}
