@@ -575,6 +575,12 @@ lectura. Todos se fijaron antes; el último, la regla E (8.19), el 11-12-2026.
 Las métricas de ese borrador (correlación por tesela, nivel multiplicativo)
 no son las de este protocolo, y no se usan para decidir nada aquí.
 
+*Nota añadida el 27-12-2026.* Las enmiendas 4 (22-12-2026) y 5 (23-12-2026) son
+posteriores a esta lectura. Añaden dos referencias descriptivas (un RF, con los
+hiperparámetros de ese borrador, y el mejor canal) y una métrica de diagnóstico,
+sin criterio asociado. No cambian ningún modelo, regla ni criterio de los
+apartados 4 a 6, que siguen siendo los fijados antes del 13-12-2026.
+
 ### Enmienda 4 — 22-12-2026 (antes de abrir los datos de 2026)
 
 Motivo: decisiones de redacción de la sección 4 del artículo (22-12-2026).
@@ -673,6 +679,19 @@ los apartados 4 a 6.
   número de esas teselas, y la media con las teselas de canal constante a 0.
 - *Registro.* `analysis/mejor_canal.json` guarda las dos elecciones (la de
   8.21 y la de 8.24) y la lectura de 2025 de las dos.
+
+### Registro — 27-12-2026: combinación con el nivel del RF (descriptivo)
+
+**8.25. Combinación con el nivel del RF.** Para responder a por qué el nivel de
+la combinación se toma de la red base aunque el RF de 8.21 tenga más R² en 2025,
+se calculan en el test de 2025 la combinación y la combinación con regla E con el
+nivel del RF en lugar del de la red base (`scripts/combinacion_nivel_rf_2025.py`,
+`analysis/combinacion_nivel_rf_2025.json`; controles superados). Resultado
+(tal cual): combinación 0.327 y regla E 0.365 de R², frente a 0.400 y 0.441 con
+la red base (media de 3 semillas); el patrón no cambia (0.474 de la SST) y casi
+toda la diferencia es de nivel (0.063 → 0.133 de la SST en la combinación).
+Es descriptivo: no tiene criterio, no cambia ningún modelo ni criterio, y en
+2026 se calcula solo como lectura del mismo tipo.
 
 ## 9. Huellas MD5 de los mapas recibidos
 
