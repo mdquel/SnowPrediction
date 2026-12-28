@@ -693,6 +693,71 @@ toda la diferencia es de nivel (0.063 → 0.133 de la SST en la combinación).
 Es descriptivo: no tiene criterio, no cambia ningún modelo ni criterio, y en
 2026 se calcula solo como lectura del mismo tipo.
 
+### Enmienda 6 — 28-12-2026 (antes de abrir los datos de 2026)
+
+Motivo: al revisar el borrador (28-12-2026) se decidió completar el análisis
+en cuatro aspectos: la superficie evaluada, la separación entre la fuente del
+nivel y la regla de combinación, la amplitud del patrón y la dependencia de cada
+resultado de un solo vuelo. Se hicieron solo con datos de desarrollo (2020-21 a
+2024-25). Son descriptivos: no tienen criterio, no cambian ningún modelo, dato
+ni criterio de los apartados 4 a 6, y en 2026 se calculan solo como lecturas
+del mismo tipo, con el código y los valores congelados que se indican.
+
+**8.26. Auditoría de máscaras.** `scripts/auditoria_mascaras_2025.py`,
+`analysis/auditoria_mascaras_2025.json` y `.csv` (controles superados). Por
+vuelo: superficie válida del mapa, de la reinterpolación al MDE y de las
+teselas, superficie excluida y su motivo, superficie con histórico y con nieve,
+y medias de HS en el mapa y en las teselas. En el test de 2025 se evalúa el 88 %
+de la superficie válida de los mapas; el resto se pierde sobre todo por teselas
+con más del 10 % sin MDE y por bordes que no completan una tesela. Más del 99 %
+de los píxeles evaluados tiene histórico. La media de la plantilla en la huella
+de cada vuelo (M) va de 0,709 a 0,955 m, frente a 0,706 m en el dominio con
+histórico; la combinación toma M y el nivel en la misma huella, por lo que su
+patrón no depende del dominio y su nivel sí. La inferencia en un dominio fijo
+completo no se hace y queda como limitación. *En 2026:* la misma auditoría,
+como parte de la evaluación.
+
+**8.27. Matriz fuente del nivel × transformación.**
+`scripts/matriz_nivel_transformacion_2025.py`,
+`analysis/matriz_nivel_transformacion_2025.json` (controles superados).
+Fuentes del nivel B: media histórica (B = M), ridge, ridge solo con el
+calendario, RF de 8.21, red base, red con climatología encendida y apagada (3
+semillas) y nivel observado (solo diagnóstico). Transformaciones: fija
+max(0, C + B − M), proporcional max(0, (B/M)·C), adaptativa (proporcional si
+B < M, fija en otro caso; idéntica a la regla E de 8.19) y fija compensada
+(max(0, C + a), con a tal que la media sea B). El ridge se ajusta con los 15
+vuelos de entrenamiento (2021-2023): un registro por vuelo, etiqueta la HS media
+rectificada en las teselas válidas, predictores agregados en la huella
+(fracción de nieve entre observados, fracción observada, persistencia media a
+30 días, seno y coseno del día del año), estandarizados con entrenamiento,
+intercepto y penalización 1; los coeficientes quedan en el JSON y no se
+reajustan. *En 2026:* la misma matriz, con esos coeficientes del ridge.
+
+**8.28. Control tipo Crumley y curva de amplitud.**
+`scripts/control_crumley_amplitud_2025.py`,
+`analysis/control_crumley_amplitud_2025.json`, figura
+`analysis/amplitud_vs_BM_2025.png` (controles superados). Control:
+max(0, B + B·k·Z), con Z la plantilla estandarizada de los 15 vuelos de
+entrenamiento y k = 1,104 (media de σ/μ de esos vuelos), los dos fijos. Curva:
+por vuelo y regla, cociente entre la desviación típica predicha y la observada,
+RMSE y R² del vuelo frente a B/M. *En 2026:* el mismo control con la misma Z y
+el mismo k, y la misma curva.
+
+**8.29. Métricas por vuelo, de extensión y dejando un vuelo fuera.**
+`scripts/metricas_por_vuelo_2025.py`, `analysis/metricas_por_vuelo_2025.json` y
+`.csv` (controles superados). Por vuelo: R², RMSE, sesgo de la media y cociente
+de amplitud; extensión de nieve con umbrales de 0,01, 0,05, 0,10 y 0,20 m (IoU,
+tasas de falsos positivos y negativos, fracción nevada predicha y observada);
+R² acumulado y comparaciones del apartado 6 sin cada uno de los vuelos. *En
+2026:* las mismas métricas. Los criterios del apartado 6 se aplican, como
+estaba fijado, con todos los vuelos; la lectura sin cada vuelo solo informa de
+su estabilidad.
+
+**8.30. Pruebas unitarias.** `scripts/pruebas_reglas.py` (21 pruebas con mapas
+artificiales: casos del plan de la revisión, cocientes no definidos, datos
+ausentes, fija compensada e identidad entre implementaciones). Se ejecuta y
+debe superarse antes de evaluar 2026.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```
