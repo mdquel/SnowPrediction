@@ -758,6 +758,37 @@ artificiales: casos del plan de la revisión, cocientes no definidos, datos
 ausentes, fija compensada e identidad entre implementaciones). Se ejecuta y
 debe superarse antes de evaluar 2026.
 
+### Registro — 30-12-2026: alcance en 2026 de lo registrado tras la exposición y análisis de cierre (antes de abrir los datos de 2026)
+
+**8.31. Lecturas de 2026 registradas después de la exposición.** La exposición
+a resultados de 2026 de otro trabajo consta en 8.20 (13-12-2026). Todo lo
+registrado después de esa fecha (Enmiendas 4, 5 y 6 y registro 8.25) se
+calculará en 2026 solo como lectura exploratoria y se presentará así. Las
+comparaciones preespecificadas del test siguen siendo las de los apartados 4 a
+6 con las Enmiendas 1 a 3, fijadas antes de la exposición. Esta entrada no
+cambia ningún modelo, dato ni criterio.
+
+**8.32. Análisis descriptivos de cierre en desarrollo.** Se fijan antes de
+calcularlos. No tienen criterio y no cambian ningún modelo, dato ni criterio.
+
+- *Error del nivel.* Para cada vuelo, error absoluto de la estimación del nivel
+  B frente a la media observada L (HS rectificada, con ceros, en los píxeles
+  válidos), con el mismo peso por vuelo; y media sobre los píxeles con nieve
+  (HS observada > 0,01 m) de la diferencia entre el mapa combinado y la HS
+  observada. En 2024-25, para la red base (3 semillas), el RF, el ridge, la
+  media histórica y el nivel observado. En 2023-24, como lectura exploratoria,
+  con los niveles de la red ya guardados en
+  `analysis/exploratorio_regla_e_2024.json` y el ridge de 8.27 sin reajustar.
+- *Control tipo Crumley con la mediana.* Sensibilidad con k igual a la mediana
+  de los 15 coeficientes σ/μ de 8.28, en lugar de su media. No sustituye a
+  k = 1,104 y no se elige entre las dos por su R².
+- *Bootstrap pareado.* Intervalos al 95 % (percentiles; 1000 réplicas; semilla
+  0) de las diferencias de R² acumulado de las comparaciones de 8.29,
+  remuestreando teselas con reposición dentro de cada fecha y aplicando las
+  mismas teselas a los dos modelos de cada par y a las tres semillas.
+- *Cobertura de la climatología.* Número de vuelos de entrenamiento con dato en
+  cada píxel de la plantilla.
+
 ## 9. Huellas MD5 de los mapas recibidos
 
 ```
