@@ -68,6 +68,9 @@ def main():
     ap.add_argument('--b-dir', default='results/regen2024/sat_v2')
     ap.add_argument('--previo', default='analysis/exploratorio_combinacion_nivel.json')
     ap.add_argument('--out', default='analysis/exploratorio_regla_e_2024.json')
+    ap.add_argument('--con-escalar', action='store_true',
+                    help='añade la regla de escalar (C) con el nivel de B (protocolo 8.32; tabla A.10) '
+                         'y comprueba que A y E reproducen el JSON anterior')
     a = ap.parse_args()
     t0 = time.time()
     masks_dir = os.path.join(a.dataset, 'masks')
@@ -110,7 +113,8 @@ def main():
         if set(pb[s]) != set(val['tile_id']):
             raise SystemExit(f'STOP: las predicciones de s{s} no son las teselas de validación')
 
-    lecturas = ['obs_A', 'obs_C', 'obs_E'] + [f'B{s}_{r}' for s in SEEDS for r in ('A', 'E')]
+    reglas_b = ('A', 'C', 'E') if a.con_escalar else ('A', 'E')
+    lecturas = ['obs_A', 'obs_C', 'obs_E'] + [f'B{s}_{r}' for s in SEEDS for r in reglas_b]
     acc = {k: acc_new() for k in lecturas}
     por_fecha = {}
     for d in sorted(val['date'].unique()):
@@ -159,12 +163,18 @@ def main():
         raise SystemExit('STOP control 3: ' + '; '.join(fallos))
     print('Control 3 superado: con el nivel observado se reproduce el techo 2024 de la prueba 2')
 
+    if a.con_escalar:                                                              # control 4
+        ant = json.load(open('analysis/exploratorio_regla_e_2024.json', encoding='utf-8'))['total']
+        dif = [f'{k}: {tot[k]["R2"]} frente a {ant[k]["R2"]}' for k in ant if abs(tot[k]['R2'] - ant[k]['R2']) > 1e-4]
+        if dif:
+            raise SystemExit('STOP control 4: ' + '; '.join(dif))
+        print('Control 4 superado: A y E reproducen la prueba 4 anterior')
     res = {'descripcion': ('Prueba 4 (exploratoria): regla E en validación 2024 con el nivel de la red B. '
                            'Fuera del protocolo 2026.'),
            'controles': 'superados (md5, pérdida de validación, techo 2024)',
            'total': tot, 'por_fecha': por_fecha,
            'media_semillas': {r: {k: r6(np.mean([tot[f'B{s}_{r}'][k] for s in SEEDS])) for k in ('R2', 'RMSE', 'sesgo')}
-                              for r in ('A', 'E')}}
+                              for r in reglas_b}}
     for s in SEEDS:
         print(f"s{s}: R2 A {tot[f'B{s}_A']['R2']:.4f} E {tot[f'B{s}_E']['R2']:.4f} | "
               f"RMSE A {tot[f'B{s}_A']['RMSE']:.4f} E {tot[f'B{s}_E']['RMSE']:.4f}")
